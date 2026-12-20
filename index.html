@@ -7,27 +7,32 @@
 <title>LAKORRA — Premium Market</title>
 <style>
 :root{
-  --green:#183b2e;--green2:#254d3d;--gold:#b99a5e;
-  --cream:#f4f0e7;--white:#fffdf8;--text:#28362e;
-  --muted:#81867d;--line:#e7e0d3;--red:#a34d43;
+ --green:#183b2e;--green2:#254d3d;--gold:#b99a5e;
+ --cream:#f4f0e7;--white:#fffdf8;--text:#28362e;
+ --muted:#81867d;--line:#e7e0d3;--red:#a34d43;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--text)}
+body{
+ font-family:Arial,Helvetica,sans-serif;color:var(--text);
+ background:radial-gradient(ellipse at 10% 10%,#e8ddc6 0%,transparent 35%),
+ linear-gradient(135deg,#f7f3eb,#eee8dc,#f8f5ef);
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
 .topline{background:var(--green);color:#e8d5a9;text-align:center;padding:10px;font-size:10px;letter-spacing:2px}
-header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
-.header{max-width:1250px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.logo{font: bold 27px Georgia,serif;letter-spacing:4px;color:var(--green);white-space:nowrap}
+header{position:sticky;top:0;z-index:20;background:#fffdf8ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header{max-width:1250px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font:bold 27px Georgia,serif;letter-spacing:4px;color:var(--green);white-space:nowrap}
 .logo small{display:block;text-align:center;font:9px Arial;letter-spacing:3px;color:var(--gold);margin-top:4px}
-nav{display:flex;align-items:center;gap:23px;font-size:12px;color:#536055}
+nav{display:flex;align-items:center;gap:20px;font-size:12px;color:#536055}
 nav a:hover{color:var(--gold)}
-.header-actions{display:flex;gap:8px}
-.icon-btn{background:transparent;border:1px solid var(--line);padding:10px 13px;color:var(--green);font-size:12px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{background:transparent;border:1px solid var(--line);padding:10px 12px;color:var(--green);font-size:11px}
 .icon-btn:hover{border-color:var(--gold)}
+.lang-btn{background:var(--green);color:white;border:1px solid var(--green);padding:10px 12px;font-size:11px}
 .hero{
  min-height:530px;color:white;display:flex;align-items:center;
  background:linear-gradient(90deg,rgba(16,43,32,.96),rgba(16,43,32,.78),rgba(16,43,32,.2)),
@@ -38,7 +43,7 @@ nav a:hover{color:var(--gold)}
 .hero h1{font:normal clamp(43px,7vw,76px)/1.08 Georgia,serif;max-width:680px}
 .hero h1 span{color:#d9bf8b}
 .hero p{font-size:14px;line-height:1.9;color:#e2e7e1;max-width:470px;margin:22px 0 28px}
-.btn{border:1px solid var(--gold);background:var(--gold);color:white;padding:14px 22px;font-size:11px;font-weight:bold;letter-spacing:.7px}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:white;padding:14px 22px;font-size:11px;font-weight:bold;letter-spacing:.7px}
 .btn:hover{background:#a48750}
 .btn-outline{background:transparent;border-color:#fff;margin-left:8px}
 .section{max-width:1250px;margin:auto;padding:72px 22px}
@@ -47,11 +52,8 @@ nav a:hover{color:var(--gold)}
 .heading h2{font:normal 36px Georgia,serif;color:var(--green)}
 .heading p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
 .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.category{
- background:var(--white);border:1px solid var(--line);padding:23px 19px;
- min-height:135px;transition:.2s;display:block
-}
-.category:hover{border-color:var(--gold);transform:translateY(-3px)}
+.category{background:var(--white);border:1px solid var(--line);padding:23px 19px;min-height:135px;transition:.25s;display:block}
+.category:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 28px #183b2e12}
 .category svg{width:27px;height:27px;stroke:var(--gold);fill:none;stroke-width:1.5;margin-bottom:17px}
 .category strong{display:block;font-size:13px;color:var(--green)}
 .category small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
@@ -61,17 +63,15 @@ nav a:hover{color:var(--gold)}
 .search{flex:1;max-width:430px;min-width:210px;padding:13px 14px;border:1px solid var(--line);background:white;outline:none}
 .select{padding:13px;border:1px solid var(--line);background:white;color:var(--text)}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.product-card{background:var(--white);border:1px solid var(--line);overflow:hidden}
+.product-card{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:.2s}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #183b2e12}
 .product-card img{width:100%;height:245px;object-fit:cover;background:#e9e3d7}
 .product-info{padding:15px}
 .product-info h3{font-size:13px;color:var(--green);margin-bottom:8px}
 .product-price{font-size:13px;font-weight:bold;color:var(--green)}
 .old-price{font-size:11px;color:var(--muted);text-decoration:line-through;margin-left:7px}
 .product-info button{width:100%;margin-top:13px}
-.empty{
- background:var(--white);border:1px solid var(--line);padding:55px 20px;
- text-align:center;grid-column:1/-1
-}
+.empty{background:var(--white);border:1px solid var(--line);padding:55px 20px;text-align:center;grid-column:1/-1}
 .empty h3{font:normal 25px Georgia,serif;color:var(--green);margin-bottom:10px}
 .empty p{font-size:12px;color:var(--muted);line-height:1.8}
 .small-btn{border:0;background:var(--green);color:white;padding:11px 13px;font-size:10px;font-weight:bold}
@@ -95,9 +95,7 @@ nav a:hover{color:var(--gold)}
 .field{margin-bottom:14px}
 .field.full{grid-column:1/-1}
 .field label{display:block;font-size:11px;font-weight:bold;color:var(--green);margin-bottom:8px}
-.field input,.field select,.field textarea{
- width:100%;padding:13px;border:1px solid var(--line);background:white;outline:none;font-size:12px;color:var(--text)
-}
+.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid var(--line);background:white;outline:none;font-size:12px;color:var(--text)}
 .field textarea{min-height:85px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
 .form-note{font-size:11px;color:var(--muted);line-height:1.7;margin:15px 0}
@@ -121,16 +119,25 @@ footer p{font-size:11px;color:#c4d0c6;line-height:1.9;margin-top:9px}
 .modal-product img{width:100%;height:240px;object-fit:cover}
 .modal-product p{font-size:12px;line-height:1.7;color:var(--muted);margin:10px 0}
 .modal-product select,.modal-product input{width:100%;padding:11px;border:1px solid var(--line);margin:5px 0 12px}
-.mobile-nav{display:none}
+.winter-effects{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.winter-flake{position:absolute;top:-14px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff9,0 0 12px #dabe8440;animation:snowfall linear infinite}
+@keyframes snowfall{
+ 0%{transform:translate3d(0,-5vh,0);opacity:0}
+ 12%{opacity:.75}
+ 88%{opacity:.65}
+ 100%{transform:translate3d(var(--drift),110vh,0);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.winter-flake{display:none;animation:none}}
 @media(max-width:850px){
  nav{display:none}
  .category-grid,.product-grid{grid-template-columns:repeat(2,1fr)}
  .features{grid-template-columns:1fr}
 }
 @media(max-width:540px){
- .header{padding:12px}
- .logo{font-size:22px}
- .icon-btn{padding:9px;font-size:10px}
+ .header{padding:12px;gap:6px}
+ .logo{font-size:21px;letter-spacing:2px}
+ .logo small{font-size:8px}
+ .icon-btn,.lang-btn{padding:9px 7px;font-size:9px}
  .hero{min-height:460px}
  .hero-inner{padding:75px 20px}
  .section{padding:52px 15px}
@@ -149,21 +156,22 @@ footer p{font-size:11px;color:#c4d0c6;line-height:1.9;margin-top:9px}
 </style>
 </head>
 <body>
+<div class="winter-effects" id="winterEffects" aria-hidden="true"></div>
 
-<div class="topline">LAKORRA · XITOYDAN — SIZ UCHUN</div>
-
+<div class="topline" data-i18n="topline">LAKORRA · XITOYDAN — SIZ UCHUN</div>
 <header>
  <div class="header">
   <a href="#" class="logo">LAKORRA<small>CHINA · UZBEKISTAN</small></a>
   <nav>
-   <a href="#home">Bosh sahifa</a>
-   <a href="#categories">Kategoriyalar</a>
-   <a href="#catalog">Katalog</a>
-   <a href="#about">Biz haqimizda</a>
+   <a href="#home" data-i18n="home">Bosh sahifa</a>
+   <a href="#categories" data-i18n="categories">Kategoriyalar</a>
+   <a href="#catalog" data-i18n="catalog">Katalog</a>
+   <a href="#about" data-i18n="about">Biz haqimizda</a>
   </nav>
   <div class="header-actions">
-   <button class="icon-btn" onclick="openProfile()">Profil</button>
-   <button class="icon-btn" onclick="goCart()">Savatcha (<span id="cartCount">0</span>)</button>
+   <button class="lang-btn" id="langButton" onclick="toggleLanguage()">РУС</button>
+   <button class="icon-btn" onclick="openProfile()" data-i18n="profile">Profil</button>
+   <button class="icon-btn" onclick="goCart()"><span data-i18n="cart">Savatcha</span> (<span id="cartCount">0</span>)</button>
   </div>
  </div>
 </header>
@@ -172,133 +180,104 @@ footer p{font-size:11px;color:#c4d0c6;line-height:1.9;margin-top:9px}
 <section class="hero" id="home">
  <div class="hero-inner">
   <div class="kicker">LAKORRA PREMIUM MARKET</div>
-  <h1>Har bir tanlovingizda <span>nafislik</span></h1>
-  <p>O‘zingizga yoqqan mahsulotlarni tanlang, savatchaga qo‘shing va buyurtmangizni qulay tarzda rasmiylashtiring.</p>
-  <a href="#catalog" class="btn">KATALOGNI KO‘RISH</a>
-  <a href="#categories" class="btn btn-outline">KATEGORIYALAR</a>
+  <h1 data-i18n="heroTitle">Har bir tanlovingizda <span>nafislik</span></h1>
+  <p data-i18n="heroText">O‘zingizga yoqqan mahsulotlarni tanlang, savatchaga qo‘shing va buyurtmangizni qulay tarzda rasmiylashtiring.</p>
+  <a href="#catalog" class="btn" data-i18n="viewCatalog">KATALOGNI KO‘RISH</a>
+  <a href="#categories" class="btn btn-outline" data-i18n="viewCategories">KATEGORIYALAR</a>
  </div>
 </section>
 
 <section class="section" id="categories">
  <div class="heading">
   <div class="kicker">LAKORRA COLLECTION</div>
-  <h2>Kategoriyalar</h2>
-  <p>O‘zingizga kerakli bo‘limni tanlang</p>
+  <h2 data-i18n="categories">Kategoriyalar</h2>
+  <p data-i18n="chooseCategory">O‘zingizga kerakli bo‘limni tanlang</p>
  </div>
- <div class="category-grid">
-  <a class="category" href="#catalog" onclick="chooseCategory('Ayollar kiyimlari')"><svg viewBox="0 0 24 24"><path d="M4 8l8-5 8 5-2 13H6L4 8zM4 8h16"/></svg><strong>Ayollar kiyimlari</strong><small>Liboslar va kiyimlar</small></a>
-  <a class="category" href="#catalog" onclick="chooseCategory('Qizlar kiyimlari')"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><strong>Qizlar kiyimlari</strong><small>Qizlar uchun kiyimlar</small></a>
-  <a class="category" href="#catalog" onclick="chooseCategory('Bolalar kiyimlari')"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 12H5L3 8zM8 8V5a4 4 0 018 0v3"/></svg><strong>Bolalar kiyimlari</strong><small>Kichkintoylar uchun</small></a>
-  <a class="category" href="#catalog" onclick="chooseCategory('Oyoq kiyimlar')"><svg viewBox="0 0 24 24"><path d="M3 15c4 0 5-2 7-5l3 3c2 2 4 2 8 2v4H3z"/></svg><strong>Oyoq kiyimlar</strong><small>Turli o‘lchamlar</small></a>
-  <a class="category" href="#catalog" onclick="chooseCategory('Sumkalar va aksessuarlar')"><svg viewBox="0 0 24 24"><path d="M4 9h16v12H4zM8 9V6a4 4 0 018 0v3"/></svg><strong>Sumkalar va aksessuarlar</strong><small>Har kun uchun</small></a>
-  <a class="category" href="#catalog" onclick="chooseCategory('Go‘zallik va parvarish')"><svg viewBox="0 0 24 24"><path d="M12 3c-2 4-7 7-7 12a7 7 0 0014 0c0-5-5-8-7-12z"/></svg><strong>Go‘zallik va parvarish</strong><small>Parvarish mahsulotlari</small></a>
-  <a class="category" href="#catalog" onclick="chooseCategory('Uy-ro‘zg‘or buyumlari')"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v10h14V10M8 10V5h8v5"/></svg><strong>Uy-ro‘zg‘or buyumlari</strong><small>Uy uchun kerakli buyumlar</small></a>
-  <a class="category" href="#catalog" onclick="chooseCategory('Boshqa mahsulotlar')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg><strong>Boshqa mahsulotlar</strong><small>Turli mahsulotlar</small></a>
- </div>
+ <div class="category-grid" id="categoryGrid"></div>
 </section>
 
 <section class="catalog-area" id="catalog">
  <div class="catalog-inner">
   <div class="heading">
    <div class="kicker">OUR PRODUCTS</div>
-   <h2>Mahsulotlar katalogi</h2>
-   <p>Mahsulotni tanlang va batafsil ma’lumotini ko‘ring</p>
+   <h2 data-i18n="productsTitle">Mahsulotlar katalogi</h2>
+   <p data-i18n="productsText">Mahsulotni tanlang va batafsil ma’lumotini ko‘ring</p>
   </div>
   <div class="catalog-tools">
-   <input class="search" id="searchInput" placeholder="Mahsulot nomini qidirish..." oninput="renderProducts()">
-   <select class="select" id="categoryFilter" onchange="renderProducts()">
-    <option value="">Barcha kategoriyalar</option>
-    <option>Ayollar kiyimlari</option>
-    <option>Qizlar kiyimlari</option>
-    <option>Bolalar kiyimlari</option>
-    <option>Oyoq kiyimlar</option>
-    <option>Sumkalar va aksessuarlar</option>
-    <option>Go‘zallik va parvarish</option>
-    <option>Uy-ro‘zg‘or buyumlari</option>
-    <option>Boshqa mahsulotlar</option>
-   </select>
+   <input class="search" id="searchInput" data-i18n-placeholder="search" placeholder="Mahsulot nomini qidirish..." oninput="renderProducts()">
+   <select class="select" id="categoryFilter" onchange="renderProducts()"></select>
   </div>
-  <div class="product-grid" id="productGrid">
-   <div class="empty">
-    <h3>Mahsulotlar tez orada</h3>
-    <p>Mahsulotlar admin panel orqali qo‘shiladi.<br>Yangi mahsulotlar shu yerda avtomatik ko‘rinadi.</p>
-   </div>
-  </div>
+  <div class="product-grid" id="productGrid"></div>
  </div>
 </section>
 
 <section class="section cart-area" id="cart">
  <div class="heading">
   <div class="kicker">YOUR SELECTION</div>
-  <h2>Savatcha</h2>
-  <p>Tanlagan mahsulotlaringizni tekshiring</p>
+  <h2 data-i18n="cart">Savatcha</h2>
+  <p data-i18n="checkProducts">Tanlagan mahsulotlaringizni tekshiring</p>
  </div>
  <div class="cart-wrap">
-  <div id="cartItems" class="cart-empty">Savatchangiz hozircha bo‘sh</div>
+  <div id="cartItems" class="cart-empty"></div>
   <div class="promo-box">
-   <label>PROMOKOD</label>
+   <label data-i18n="promo">PROMOKOD</label>
    <div class="promo-row">
-    <input id="promoInput" placeholder="Promokodni kiriting">
-    <button class="small-btn" onclick="applyPromo()">QO‘LLASH</button>
+    <input id="promoInput" data-i18n-placeholder="promoPlaceholder" placeholder="Promokodni kiriting">
+    <button class="small-btn" onclick="applyPromo()" data-i18n="apply">QO‘LLASH</button>
    </div>
    <div id="promoMessage" class="promo-message"></div>
   </div>
-  <div class="cart-total"><span>Mahsulotlar summasi</span><strong id="subtotal">0 so‘m</strong></div>
-  <div class="cart-total"><span>Promokod chegirmasi</span><strong id="discount" style="color:#397653">0 so‘m</strong></div>
-  <div class="cart-total" style="border-top:1px solid var(--line);font-size:16px"><strong>Jami</strong><strong id="grandTotal">0 so‘m</strong></div>
-  <button class="submit" onclick="goOrder()">BUYURTMANI RASMIYLASHTIRISH</button>
+  <div class="cart-total"><span data-i18n="subtotal">Mahsulotlar summasi</span><strong id="subtotal">0 so‘m</strong></div>
+  <div class="cart-total"><span data-i18n="discount">Promokod chegirmasi</span><strong id="discount" style="color:#397653">0 so‘m</strong></div>
+  <div class="cart-total" style="border-top:1px solid var(--line);font-size:16px"><strong data-i18n="total">Jami</strong><strong id="grandTotal">0 so‘m</strong></div>
+  <button class="submit" onclick="goOrder()" data-i18n="checkout">BUYURTMANI RASMIYLASHTIRISH</button>
  </div>
 </section>
 
 <section class="order-section" id="order">
  <div class="heading">
   <div class="kicker">ORDER WITH LAKORRA</div>
-  <h2>Buyurtma rasmiylashtirish</h2>
-  <p>Ma’lumotlaringizni to‘g‘ri kiriting</p>
+  <h2 data-i18n="orderTitle">Buyurtma rasmiylashtirish</h2>
+  <p data-i18n="orderText">Ma’lumotlaringizni to‘g‘ri kiriting</p>
  </div>
  <form class="order-form" id="orderForm">
   <div class="form-grid">
-   <div class="field"><label>Ism</label><input id="firstName" required placeholder="Ismingiz"></div>
-   <div class="field"><label>Familiya</label><input id="lastName" required placeholder="Familiyangiz"></div>
-   <div class="field"><label>Telefon raqam</label><input id="phone" type="tel" required placeholder="+998 90 000 00 00"></div>
-   <div class="field"><label>Telegram username</label><input id="telegram" placeholder="@username"></div>
-   <div class="field"><label>Viloyat</label>
-    <select id="region" required>
-     <option value="">Viloyatni tanlang</option>
-     <option>Toshkent shahri</option><option>Toshkent viloyati</option>
-     <option>Andijon</option><option>Buxoro</option><option>Farg‘ona</option>
-     <option>Jizzax</option><option>Namangan</option><option>Navoiy</option>
-     <option>Qashqadaryo</option><option>Qoraqalpog‘iston Respublikasi</option>
-     <option>Samarqand</option><option>Sirdaryo</option><option>Surxondaryo</option><option>Xorazm</option>
-    </select>
-   </div>
-   <div class="field"><label>Tuman yoki shahar</label><input id="district" required placeholder="Tuman yoki shahar"></div>
-   <div class="field full"><label>To‘liq manzil</label><input id="address" required placeholder="Mahalla, ko‘cha, uy raqami"></div>
-   <div class="field full"><label>Buyurtma haqida izoh</label><textarea id="notes" placeholder="Qo‘shimcha ma’lumot..."></textarea></div>
+   <div class="field"><label data-i18n="firstName">Ism</label><input id="firstName" required></div>
+   <div class="field"><label data-i18n="lastName">Familiya</label><input id="lastName" required></div>
+   <div class="field"><label data-i18n="phone">Telefon raqam</label><input id="phone" type="tel" required placeholder="+998 90 000 00 00"></div>
+   <div class="field"><label data-i18n="telegram">Telegram username</label><input id="telegram" placeholder="@username"></div>
+   <div class="field"><label data-i18n="region">Viloyat</label><select id="region" required></select></div>
+   <div class="field"><label data-i18n="district">Tuman yoki shahar</label><input id="district" required></div>
+   <div class="field full"><label data-i18n="address">To‘liq manzil</label><input id="address" required></div>
+   <div class="field full"><label data-i18n="notes">Buyurtma haqida izoh</label><textarea id="notes"></textarea></div>
   </div>
-  <div class="form-note">Buyurtma yuborilgach, xodimlarimiz ma’lumotlarni tekshiradi va siz bilan bog‘lanadi. To‘lov va yetkazib berish tafsilotlari keyingi bosqichda xodim tomonidan taqdim etiladi.</div>
-  <button class="submit" type="submit" id="submitOrder">BUYURTMA SO‘ROVINI YUBORISH</button>
+  <div class="form-note" data-i18n="formNote">Buyurtma yuborilgach, xodimlarimiz ma’lumotlarni tekshiradi va siz bilan bog‘lanadi. To‘lov tafsilotlari keyin taqdim etiladi.</div>
+  <button class="submit" type="submit" id="submitOrder" data-i18n="sendOrder">BUYURTMA SO‘ROVINI YUBORISH</button>
   <div class="status" id="orderStatus"></div>
  </form>
 </section>
 
 <section class="section" id="about">
- <div class="heading"><div class="kicker">ABOUT LAKORRA</div><h2>LAKORRA haqida</h2><p>Sizning xaridingiz uchun qulay market</p></div>
+ <div class="heading">
+  <div class="kicker">ABOUT LAKORRA</div>
+  <h2 data-i18n="aboutTitle">LAKORRA haqida</h2>
+  <p data-i18n="aboutText">Sizning xaridingiz uchun qulay market</p>
+ </div>
  <div class="features">
-  <div class="feature"><h3>Qulay tanlov</h3><p>Kategoriyalar va qidiruv orqali kerakli mahsulotni toping.</p></div>
-  <div class="feature"><h3>Promokodlar</h3><p>Amaldagi promokodlardan foydalanib, buyurtmangiz uchun chegirma oling.</p></div>
-  <div class="feature"><h3>Buyurtma nazorati</h3><p>Buyurtma yuborilgach, uning holatini shaxsiy kabinetingizdan kuzatish imkoniyati ulanadi.</p></div>
+  <div class="feature"><h3 data-i18n="feature1Title">Qulay tanlov</h3><p data-i18n="feature1Text">Kategoriyalar va qidiruv orqali kerakli mahsulotni toping.</p></div>
+  <div class="feature"><h3 data-i18n="feature2Title">Promokodlar</h3><p data-i18n="feature2Text">Amaldagi promokodlardan foydalanib, chegirma oling.</p></div>
+  <div class="feature"><h3 data-i18n="feature3Title">Buyurtma nazorati</h3><p data-i18n="feature3Text">Buyurtma holatini kuzatish imkoniyati keyingi bosqichda ulanadi.</p></div>
  </div>
 </section>
 </main>
 
 <footer>
  <div class="footer-inner">
-  <div><div class="logo" style="color:white">LAKORRA</div><p>Xitoydan — siz uchun!</p></div>
-  <div><strong>Ish vaqti</strong><p>Har kuni<br>10:00 — 21:00<br>Toshkent vaqti</p></div>
-  <div><strong>Yordam</strong><p>Telegram aloqa<br>Tez orada</p></div>
+  <div><div class="logo" style="color:white">LAKORRA</div><p data-i18n="footerSlogan">Xitoydan — siz uchun!</p></div>
+  <div><strong data-i18n="workingHours">Ish vaqti</strong><p data-i18n="hours">Har kuni<br>10:00 — 21:00<br>Toshkent vaqti</p></div>
+  <div><strong data-i18n="support">Yordam</strong><p data-i18n="supportText">Telegram aloqa<br>Tez orada</p></div>
  </div>
- <div class="copyright">© 2026 LAKORRA. Barcha huquqlar himoyalangan.</div>
+ <div class="copyright">© 2026 LAKORRA. <span data-i18n="copyright">Barcha huquqlar himoyalangan.</span></div>
 </footer>
 
 <div class="modal-bg" id="productModal" onclick="if(event.target===this)closeModal('productModal')">
@@ -307,42 +286,153 @@ footer p{font-size:11px;color:#c4d0c6;line-height:1.9;margin-top:9px}
   <div id="productDetails"></div>
  </div>
 </div>
-
 <div class="modal-bg" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')">
  <div class="modal">
   <button class="modal-close" onclick="closeModal('profileModal')">×</button>
-  <h2>Mijoz profili</h2>
-  <p style="font-size:12px;line-height:1.8;color:var(--muted)">Shaxsiy kabinet, buyurtmalar tarixi va buyurtma holatlari backend ulangandan keyin ishlaydi.</p>
-  <div class="field" style="margin-top:18px"><label>Telefon raqam</label><input id="profilePhone" placeholder="+998"></div>
-  <button class="submit" onclick="showProfileMessage()">DAVOM ETISH</button>
+  <h2 data-i18n="profileTitle">Mijoz profili</h2>
+  <p style="font-size:12px;line-height:1.8;color:var(--muted)" data-i18n="profileText">Shaxsiy kabinet tizimi hali ulanmagan.</p>
+  <div class="field" style="margin-top:18px"><label data-i18n="phone">Telefon raqam</label><input id="profilePhone" placeholder="+998"></div>
+  <button class="submit" onclick="showProfileMessage()" data-i18n="continue">DAVOM ETISH</button>
   <div class="status" id="profileMessage"></div>
  </div>
 </div>
 
 <script>
-/*
-  Keyingi bosqichda Google Apps Script Web App manzili shu yerga yoziladi.
-  Hozir bo‘sh qoldiring.
-*/
 const API_URL = "";
+let lang = localStorage.getItem("lakorra-language") || "uz";
+let products = [], cart = [], activePromo = null, currentProduct = null;
 
-let products = [];
-let cart = [];
-let activePromo = null;
-let currentProduct = null;
+const translations = {
+ uz:{
+  topline:"LAKORRA · XITOYDAN — SIZ UCHUN",home:"Bosh sahifa",categories:"Kategoriyalar",catalog:"Katalog",about:"Biz haqimizda",profile:"Profil",cart:"Savatcha",
+  heroTitle:'Har bir tanlovingizda <span>nafislik</span>',heroText:"O‘zingizga yoqqan mahsulotlarni tanlang, savatchaga qo‘shing va buyurtmangizni qulay tarzda rasmiylashtiring.",
+  viewCatalog:"KATALOGNI KO‘RISH",viewCategories:"KATEGORIYALAR",chooseCategory:"O‘zingizga kerakli bo‘limni tanlang",
+  productsTitle:"Mahsulotlar katalogi",productsText:"Mahsulotni tanlang va batafsil ma’lumotini ko‘ring",search:"Mahsulot nomini qidirish...",
+  allCategories:"Barcha kategoriyalar",noProducts:"Hozircha mahsulot topilmadi",soon:"Mahsulotlar admin panel orqali joylashtiriladi.",
+  promo:"PROMOKOD",promoPlaceholder:"Promokodni kiriting",apply:"QO‘LLASH",subtotal:"Mahsulotlar summasi",discount:"Promokod chegirmasi",total:"Jami",
+  checkout:"BUYURTMANI RASMIYLASHTIRISH",checkProducts:"Tanlagan mahsulotlaringizni tekshiring",emptyCart:"Savatchangiz hozircha bo‘sh",
+  orderTitle:"Buyurtma rasmiylashtirish",orderText:"Ma’lumotlaringizni to‘g‘ri kiriting",firstName:"Ism",lastName:"Familiya",phone:"Telefon raqam",
+  telegram:"Telegram username",region:"Viloyat",district:"Tuman yoki shahar",address:"To‘liq manzil",notes:"Buyurtma haqida izoh",
+  formNote:"Buyurtma yuborilgach, xodimlarimiz ma’lumotlarni tekshiradi va siz bilan bog‘lanadi. To‘lov tafsilotlari keyin taqdim etiladi.",
+  sendOrder:"BUYURTMA SO‘ROVINI YUBORISH",aboutTitle:"LAKORRA haqida",aboutText:"Sizning xaridingiz uchun qulay market",
+  feature1Title:"Qulay tanlov",feature1Text:"Kategoriyalar va qidiruv orqali kerakli mahsulotni toping.",
+  feature2Title:"Promokodlar",feature2Text:"Amaldagi promokodlardan foydalanib, chegirma oling.",
+  feature3Title:"Buyurtma nazorati",feature3Text:"Buyurtma holatini kuzatish imkoniyati keyingi bosqichda ulanadi.",
+  footerSlogan:"Xitoydan — siz uchun!",workingHours:"Ish vaqti",hours:"Har kuni<br>10:00 — 21:00<br>Toshkent vaqti",
+  support:"Yordam",supportText:"Telegram aloqa<br>Tez orada",copyright:"Barcha huquqlar himoyalangan.",
+  profileTitle:"Mijoz profili",profileText:"Shaxsiy kabinet tizimi hali ulanmagan.",continue:"DAVOM ETISH",
+  categoriesList:["Ayollar kiyimlari","Qizlar kiyimlari","Bolalar kiyimlari","Oyoq kiyimlar","Sumkalar va aksessuarlar","Go‘zallik va parvarish","Uy-ro‘zg‘or buyumlari","Boshqa mahsulotlar"],
+  categoryDescriptions:["Liboslar va kiyimlar","Qizlar uchun kiyimlar","Kichkintoylar uchun","Turli o‘lchamlar","Har kun uchun","Parvarish mahsulotlari","Uy uchun kerakli buyumlar","Turli mahsulotlar"],
+  regionList:["Toshkent shahri","Toshkent viloyati","Andijon","Buxoro","Farg‘ona","Jizzax","Namangan","Navoiy","Qashqadaryo","Qoraqalpog‘iston Respublikasi","Samarqand","Sirdaryo","Surxondaryo","Xorazm"],
+  details:"BATAFSIL KO‘RISH",addCart:"SAVATCHAGA QO‘SHISH",remove:"O‘CHIRISH",color:"Rang",size:"O‘lcham",quantity:"Miqdori",
+  noDescription:"Mahsulot haqida ma’lumot tez orada qo‘shiladi.",needProduct:"Avval savatchaga mahsulot qo‘shing.",enterPromo:"Promokod kiriting.",
+  backendPromo:"Promokodlarni tekshirish tizimi hali ulanmagan. Backend ulangach, admin faollashtirgan kodlar ishlaydi.",
+  promoApplied:"Promokod qo‘llandi. Chegirma: ",promoInvalid:"Promokod yaroqsiz yoki muddati tugagan.",
+  selectProduct:"Buyurtma berish uchun avval mahsulot tanlang.",backendOrder:"Buyurtma tizimi hali ulanmagan. Hozir buyurtma yuborilmadi.",
+  workingTimeError:"Yangi buyurtmalar har kuni 10:00 dan 21:00 gacha qabul qilinadi.",
+  orderSuccess:"Buyurtmangiz qabul qilindi. Buyurtma raqami: ",profileUnavailable:"Shaxsiy kabinet tizimi hali ulanmagan.",
+  detailColor:"Tanlang",detailSize:"Tanlang",loading:"YUBORILMOQDA..."
+ },
+ ru:{
+  topline:"LAKORRA · ИЗ КИТАЯ — ДЛЯ ВАС",home:"Главная",categories:"Категории",catalog:"Каталог",about:"О нас",profile:"Профиль",cart:"Корзина",
+  heroTitle:'Элегантность <span>в каждом выборе</span>',heroText:"Выбирайте понравившиеся товары, добавляйте их в корзину и удобно оформляйте заказ.",
+  viewCatalog:"СМОТРЕТЬ КАТАЛОГ",viewCategories:"КАТЕГОРИИ",chooseCategory:"Выберите нужный раздел",
+  productsTitle:"Каталог товаров",productsText:"Выберите товар и посмотрите подробную информацию",search:"Поиск товара...",
+  allCategories:"Все категории",noProducts:"Товары пока не найдены",soon:"Товары будут добавлены через панель администратора.",
+  promo:"ПРОМОКОД",promoPlaceholder:"Введите промокод",apply:"ПРИМЕНИТЬ",subtotal:"Сумма товаров",discount:"Скидка по промокоду",total:"Итого",
+  checkout:"ОФОРМИТЬ ЗАКАЗ",checkProducts:"Проверьте выбранные товары",emptyCart:"Ваша корзина пока пуста",
+  orderTitle:"Оформление заказа",orderText:"Правильно заполните свои данные",firstName:"Имя",lastName:"Фамилия",phone:"Номер телефона",
+  telegram:"Имя пользователя Telegram",region:"Область",district:"Район или город",address:"Полный адрес",notes:"Комментарий к заказу",
+  formNote:"После отправки заявки наши сотрудники проверят данные и свяжутся с вами. Информация об оплате будет предоставлена позже.",
+  sendOrder:"ОТПРАВИТЬ ЗАЯВКУ",aboutTitle:"О LAKORRA",aboutText:"Удобный магазин для ваших покупок",
+  feature1Title:"Удобный выбор",feature1Text:"Находите нужные товары с помощью категорий и поиска.",
+  feature2Title:"Промокоды",feature2Text:"Используйте действующие промокоды и получайте скидки.",
+  feature3Title:"Контроль заказа",feature3Text:"Возможность отслеживать статус заказа будет подключена позже.",
+  footerSlogan:"Из Китая — для вас!",workingHours:"Время работы",hours:"Каждый день<br>10:00 — 21:00<br>По Ташкентскому времени",
+  support:"Помощь",supportText:"Связь через Telegram<br>Скоро",copyright:"Все права защищены.",
+  profileTitle:"Профиль клиента",profileText:"Личный кабинет пока не подключён.",continue:"ПРОДОЛЖИТЬ",
+  categoriesList:["Женская одежда","Одежда для девочек","Детская одежда","Обувь","Сумки и аксессуары","Красота и уход","Товары для дома","Другие товары"],
+  categoryDescriptions:["Платья и одежда","Одежда для девочек","Для малышей","Разные размеры","На каждый день","Товары для ухода","Полезные товары для дома","Разные товары"],
+  regionList:["Город Ташкент","Ташкентская область","Андижан","Бухара","Фергана","Джизак","Наманган","Навои","Кашкадарья","Республика Каракалпакстан","Самарканд","Сырдарья","Сурхандарья","Хорезм"],
+  details:"ПОДРОБНЕЕ",addCart:"ДОБАВИТЬ В КОРЗИНУ",remove:"УДАЛИТЬ",color:"Цвет",size:"Размер",quantity:"Количество",
+  noDescription:"Информация о товаре скоро появится.",needProduct:"Сначала добавьте товар в корзину.",enterPromo:"Введите промокод.",
+  backendPromo:"Проверка промокодов пока не подключена. После подключения будут работать коды, активированные администратором.",
+  promoApplied:"Промокод применён. Скидка: ",promoInvalid:"Промокод недействителен или срок его действия истёк.",
+  selectProduct:"Сначала выберите товар для заказа.",backendOrder:"Система заказов пока не подключена. Заказ не отправлен.",
+  workingTimeError:"Заказы принимаются ежедневно с 10:00 до 21:00.",
+  orderSuccess:"Ваш заказ принят. Номер заказа: ",profileUnavailable:"Личный кабинет пока не подключён.",
+  detailColor:"Выберите",detailSize:"Выберите",loading:"ОТПРАВКА..."
+ }
+};
 
-const money = n => new Intl.NumberFormat("uz-UZ").format(Math.round(n)) + " so‘m";
+const t = key => translations[lang][key] || key;
+function setLanguage(value){
+ lang=value;
+ localStorage.setItem("lakorra-language",lang);
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[lang][key]!==undefined)el.innerHTML=t(key);
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  el.placeholder=t(el.dataset.i18nPlaceholder);
+ });
+ document.getElementById("langButton").textContent=lang==="uz"?"РУС":"UZB";
+ buildCategories();
+ buildFilters();
+ renderProducts();
+ renderCart();
+}
+function toggleLanguage(){setLanguage(lang==="uz"?"ru":"uz")}
 
+function buildCategories(){
+ const icons=[
+ '<path d="M4 8l8-5 8 5-2 13H6L4 8zM4 8h16"/>',
+ '<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
+ '<path d="M3 8h18l-2 12H5L3 8zM8 8V5a4 4 0 018 0v3"/>',
+ '<path d="M3 15c4 0 5-2 7-5l3 3c2 2 4 2 8 2v4H3z"/>',
+ '<path d="M4 9h16v12H4zM8 9V6a4 4 0 018 0v3"/>',
+ '<path d="M12 3c-2 4-7 7-7 12a7 7 0 0014 0c0-5-5-8-7-12z"/>',
+ '<path d="M3 10h18M5 10v10h14V10M8 10V5h8v5"/>',
+ '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>'
+ ];
+ const grid=document.getElementById("categoryGrid");
+ grid.innerHTML=translations[lang].categoriesList.map((name,i)=>`
+  <a class="category" href="#catalog" onclick="chooseCategory(${i});return false">
+   <svg viewBox="0 0 24 24">${icons[i]}</svg>
+   <strong>${name}</strong><small>${translations[lang].categoryDescriptions[i]}</small>
+  </a>`).join("");
+}
+function buildFilters(){
+ const categories=translations[lang].categoriesList;
+ document.getElementById("categoryFilter").innerHTML=
+  `<option value="">${t("allCategories")}</option>`+
+  categories.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");
+ document.getElementById("region").innerHTML=
+  `<option value="">${t("region")}</option>`+
+  translations[lang].regionList.map(x=>`<option>${safe(x)}</option>`).join("");
+}
+function money(n){
+ return new Intl.NumberFormat(lang==="uz"?"uz-UZ":"ru-RU").format(Math.round(n))+(lang==="uz"?" so‘m":" сум");
+}
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function chooseCategory(index){
+ document.getElementById("categoryFilter").selectedIndex=index+1;
+ renderProducts();
+ document.getElementById("catalog").scrollIntoView();
+}
 function renderProducts(){
  const q=document.getElementById("searchInput").value.trim().toLowerCase();
  const cat=document.getElementById("categoryFilter").value;
  const list=products.filter(p=>
-  (!q || String(p.name).toLowerCase().includes(q)) &&
-  (!cat || p.category===cat) && p.active!==false
+  (!q||String(p.name).toLowerCase().includes(q))&&
+  (!cat||p.category===cat)&&p.active!==false
  );
  const grid=document.getElementById("productGrid");
  if(!list.length){
-  grid.innerHTML='<div class="empty"><h3>Hozircha mahsulot topilmadi</h3><p>Mahsulotlar admin panel orqali joylashtiriladi.<br>Keyinroq yana tekshirib ko‘ring.</p></div>';
+  grid.innerHTML=`<div class="empty"><h3>${t("noProducts")}</h3><p>${t("soon")}</p></div>`;
   return;
  }
  grid.innerHTML=list.map(p=>`
@@ -352,17 +442,9 @@ function renderProducts(){
     <h3>${safe(p.name)}</h3>
     <div class="product-price">${money(Number(p.price)||0)}
     ${p.oldPrice?`<span class="old-price">${money(Number(p.oldPrice))}</span>`:""}</div>
-    <button class="small-btn" onclick="openProduct('${safe(p.id)}')">BATAFSIL KO‘RISH</button>
+    <button class="small-btn" onclick="openProduct('${safe(p.id)}')">${t("details")}</button>
    </div>
   </article>`).join("");
-}
-
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function chooseCategory(name){
- document.getElementById("categoryFilter").value=name;
- renderProducts();
 }
 function openProduct(id){
  const p=products.find(x=>String(x.id)===String(id));
@@ -374,14 +456,14 @@ function openProduct(id){
    <img src="${safe(p.image)}" alt="${safe(p.name)}">
    <div>
     <strong style="color:var(--green)">${money(Number(p.price)||0)}</strong>
-    <p>${safe(p.description||"Mahsulot haqida ma’lumot tez orada qo‘shiladi.")}</p>
-    <label style="font-size:11px">Rang</label>
-    <select id="detailColor"><option value="">Tanlang</option>${(p.colors||[]).map(x=>`<option>${safe(x)}</option>`).join("")}</select>
-    <label style="font-size:11px">O‘lcham</label>
-    <select id="detailSize"><option value="">Tanlang</option>${(p.sizes||[]).map(x=>`<option>${safe(x)}</option>`).join("")}</select>
-    <label style="font-size:11px">Miqdori</label>
+    <p>${safe(p.description||t("noDescription"))}</p>
+    <label>${t("color")}</label>
+    <select id="detailColor"><option value="">${t("detailColor")}</option>${(p.colors||[]).map(x=>`<option>${safe(x)}</option>`).join("")}</select>
+    <label>${t("size")}</label>
+    <select id="detailSize"><option value="">${t("detailSize")}</option>${(p.sizes||[]).map(x=>`<option>${safe(x)}</option>`).join("")}</select>
+    <label>${t("quantity")}</label>
     <input id="detailQty" type="number" min="1" value="1">
-    <button class="submit" onclick="addToCart()">SAVATCHAGA QO‘SHISH</button>
+    <button class="submit" onclick="addToCart()">${t("addCart")}</button>
    </div>
   </div>`;
  openModal("productModal");
@@ -390,41 +472,35 @@ function addToCart(){
  if(!currentProduct)return;
  const qty=Math.max(1,Number(document.getElementById("detailQty").value)||1);
  cart.push({
-  id:currentProduct.id,name:currentProduct.name,
-  price:Number(currentProduct.price)||0,qty,
-  color:document.getElementById("detailColor").value,
+  id:currentProduct.id,name:currentProduct.name,price:Number(currentProduct.price)||0,
+  qty,color:document.getElementById("detailColor").value,
   size:document.getElementById("detailSize").value
  });
  activePromo=null;
  document.getElementById("promoMessage").textContent="";
  document.getElementById("promoInput").value="";
- renderCart();
- closeModal("productModal");
+ renderCart();closeModal("productModal");
 }
 function renderCart(){
  document.getElementById("cartCount").textContent=cart.reduce((s,p)=>s+p.qty,0);
  const area=document.getElementById("cartItems");
- if(!cart.length)area.innerHTML='<div class="cart-empty">Savatchangiz hozircha bo‘sh</div>';
+ if(!cart.length)area.innerHTML=`<div class="cart-empty">${t("emptyCart")}</div>`;
  else area.innerHTML=cart.map((p,i)=>`
   <div class="cart-row">
    <span><strong>${safe(p.name)}</strong><br>${safe(p.color)} ${safe(p.size)}</span>
    <span>${p.qty} × ${money(p.price)}</span>
-   <button onclick="removeCart(${i})">O‘CHIRISH</button>
+   <button onclick="removeCart(${i})">${t("remove")}</button>
   </div>`).join("");
  updateTotals();
 }
 function removeCart(i){
  cart.splice(i,1);activePromo=null;renderCart();
- document.getElementById("promoMessage").textContent="Savatcha o‘zgardi. Promokodni qayta tekshiring.";
+ document.getElementById("promoMessage").textContent="";
 }
-function subtotal(){
- return cart.reduce((s,p)=>s+p.price*p.qty,0);
-}
+function subtotal(){return cart.reduce((s,p)=>s+p.price*p.qty,0)}
 function discountAmount(){
  if(!activePromo)return 0;
- const raw=activePromo.type==="percent"
-  ? subtotal()*activePromo.value/100
-  : activePromo.value;
+ const raw=activePromo.type==="percent"?subtotal()*activePromo.value/100:activePromo.value;
  return Math.min(subtotal(),Math.max(0,raw));
 }
 function updateTotals(){
@@ -435,29 +511,24 @@ function updateTotals(){
 async function applyPromo(){
  const code=document.getElementById("promoInput").value.trim().toUpperCase();
  const msg=document.getElementById("promoMessage");
- if(!cart.length){msg.style.color="var(--red)";msg.textContent="Avval savatchaga mahsulot qo‘shing.";return}
- if(!code){msg.style.color="var(--red)";msg.textContent="Promokod kiriting.";return}
- if(!API_URL){msg.style.color="var(--red)";msg.textContent="Promokodlarni tekshirish tizimi hali ulanmagan. Admin panel va backend ulangach, faqat admin faollashtirgan promokodlar ishlaydi.";return}
- msg.style.color="var(--muted)";msg.textContent="Promokod tekshirilmoqda...";
+ if(!cart.length){msg.style.color="var(--red)";msg.textContent=t("needProduct");return}
+ if(!code){msg.style.color="var(--red)";msg.textContent=t("enterPromo");return}
+ if(!API_URL){msg.style.color="var(--red)";msg.textContent=t("backendPromo");return}
+ msg.textContent="...";
  try{
-  const r=await fetch(API_URL,{
-   method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-   body:JSON.stringify({action:"validatePromo",code,subtotal:subtotal()})
-  });
+  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"validatePromo",code,subtotal:subtotal()})});
   const data=await r.json();
-  if(!data.valid)throw new Error(data.message||"Promokod yaroqsiz yoki muddati tugagan.");
+  if(!data.valid)throw new Error(data.message||t("promoInvalid"));
   activePromo={code,type:data.type,value:Number(data.value)};
-  msg.style.color="#397653";
-  msg.textContent="Promokod qo‘llandi. Chegirma: "+money(discountAmount());
+  msg.style.color="#397653";msg.textContent=t("promoApplied")+money(discountAmount());
   updateTotals();
  }catch(e){
-  activePromo=null;msg.style.color="var(--red)";msg.textContent=e.message||"Promokodni tekshirib bo‘lmadi.";
-  updateTotals();
+  activePromo=null;msg.style.color="var(--red)";msg.textContent=e.message;updateTotals();
  }
 }
 function goCart(){document.getElementById("cart").scrollIntoView()}
 function goOrder(){
- if(!cart.length){alert("Buyurtma berish uchun avval mahsulot tanlang.");return}
+ if(!cart.length){alert(t("selectProduct"));return}
  document.getElementById("order").scrollIntoView();
 }
 function openProfile(){openModal("profileModal")}
@@ -465,32 +536,21 @@ function openModal(id){document.getElementById(id).style.display="flex"}
 function closeModal(id){document.getElementById(id).style.display="none"}
 function showProfileMessage(){
  const m=document.getElementById("profileMessage");
- m.style.display="block";m.textContent="Shaxsiy kabinet tizimi hali ulanmagan.";
+ m.style.display="block";m.textContent=t("profileUnavailable");
 }
 function isWorkingTime(){
- const p=new Intl.DateTimeFormat("en-GB",{
-  timeZone:"Asia/Tashkent",hour:"2-digit",minute:"2-digit",hourCycle:"h23"
- }).formatToParts(new Date());
- const h=Number(p.find(x=>x.type==="hour").value);
- return h>=10&&h<21;
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tashkent",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ const hour=Number(parts.find(x=>x.type==="hour").value);
+ return hour>=10&&hour<21;
 }
 document.getElementById("orderForm").addEventListener("submit",async function(e){
  e.preventDefault();
  const status=document.getElementById("orderStatus");
  const btn=document.getElementById("submitOrder");
  status.style.display="block";
- if(!cart.length){
-  status.textContent="Savatchangiz bo‘sh. Avval mahsulot tanlang.";
-  return;
- }
- if(!isWorkingTime()){
-  status.textContent="Hozir ish vaqtidan tashqaridasiz. Yangi buyurtmalar har kuni 10:00 dan 21:00 gacha qabul qilinadi.";
-  return;
- }
- if(!API_URL){
-  status.textContent="Buyurtma tizimi hali ulanmagan. Google Sheets va Telegram backendini keyingi bosqichda ulaymiz. Hozir buyurtma yuborilmadi.";
-  return;
- }
+ if(!cart.length){status.textContent=t("selectProduct");return}
+ if(!isWorkingTime()){status.textContent=t("workingTimeError");return}
+ if(!API_URL){status.textContent=t("backendOrder");return}
  const order={
   action:"createOrder",
   customer:{
@@ -503,29 +563,37 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
    address:document.getElementById("address").value.trim()
   },
   notes:document.getElementById("notes").value.trim(),
-  items:cart,
-  promo:activePromo?activePromo.code:"",
-  subtotal:subtotal(),
-  discount:discountAmount(),
-  total:subtotal()-discountAmount()
+  items:cart,promo:activePromo?activePromo.code:"",
+  subtotal:subtotal(),discount:discountAmount(),total:subtotal()-discountAmount()
  };
- btn.disabled=true;btn.textContent="YUBORILMOQDA...";
+ btn.disabled=true;btn.textContent=t("loading");
  try{
-  const r=await fetch(API_URL,{
-   method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-   body:JSON.stringify(order)
-  });
+  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)});
   const data=await r.json();
-  if(!data.success)throw new Error(data.message||"Buyurtma yuborilmadi.");
-  status.textContent="Buyurtmangiz qabul qilindi. Buyurtma raqami: "+(data.orderId||"");
+  if(!data.success)throw new Error(data.message||"Error");
+  status.textContent=t("orderSuccess")+(data.orderId||"");
   cart=[];activePromo=null;renderCart();this.reset();
- }catch(err){
-  status.textContent=err.message||"Xatolik yuz berdi. Qayta urinib ko‘ring.";
- }finally{
-  btn.disabled=false;btn.textContent="BUYURTMA SO‘ROVINI YUBORISH";
+ }catch(err){status.textContent=err.message||"Error"}
+ finally{btn.disabled=false;btn.textContent=t("sendOrder")}
+}
+);
+function createSnow(){
+ const layer=document.getElementById("winterEffects");
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ for(let i=0;i<55;i++){
+  const flake=document.createElement("i");
+  flake.className="winter-flake";
+  const size=Math.random()*2.4+1;
+  flake.style.left=Math.random()*100+"%";
+  flake.style.width=size+"px";
+  flake.style.height=size+"px";
+  flake.style.opacity=(Math.random()*.45+.2).toFixed(2);
+  flake.style.setProperty("--drift",(Math.random()*100-50)+"px");
+  flake.style.animationDuration=(Math.random()*12+14)+"s";
+  flake.style.animationDelay=(-Math.random()*25)+"s";
+  layer.appendChild(flake);
  }
-});
-
+}
 async function loadProducts(){
  if(!API_URL)return;
  try{
@@ -533,18 +601,13 @@ async function loadProducts(){
   const data=await r.json();
   if(Array.isArray(data.products))products=data.products;
   renderProducts();
- }catch(e){
-  console.warn("Mahsulotlar serverdan yuklanmadi",e);
- }
+ }catch(e){console.warn("Products could not be loaded",e)}
 }
-renderProducts();
+setLanguage(lang);
 renderCart();
+createSnow();
 loadProducts();
 </script>
 </body>
 </html>
-
-
-
-
 
